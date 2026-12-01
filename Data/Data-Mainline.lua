@@ -37,10 +37,13 @@ if not Client.isRetail then
 end
 
 local BZ = Atlas_GetLocaleLibBabble("LibBabble-SubZone-3.0")
-local BF = Atlas_GetLocaleLibBabble("LibBabble-Faction-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale(private.addon_name)
 local ALC = LibStub("AceLocale-3.0"):GetLocale("Atlas")
 local ALIL = Atlas_IngameLocales
+
+local faction = UnitFactionGroup("player")
+local isAlliance = (faction == "Alliance")
+
 ---@type AtlasDataModule
 local addon = Atlas:GetModule(private.module_name)
 
@@ -76,6 +79,10 @@ end
 
 local function getItemTitlebyID(title, id)
 	return Atlas:GetItemTitlebyID(title, id)
+end
+
+local function getFactionName(factionName, factionID)
+	return Atlas:GetFactionName(factionName, factionID)
 end
 
 -- local constants for easier access
@@ -126,7 +133,7 @@ db.AtlasMaps = {
 		WorldMapID = 256,
 		JournalInstanceID = 247,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Lower City"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Lower City", 1011) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Draenei Spirit"] },
 		{ WHIT.." 1) "..getBossName("Shirrak the Dead Watcher", 523), 523 },
@@ -144,7 +151,7 @@ db.AtlasMaps = {
 		WorldMapID = 272,
 		JournalInstanceID = 250,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["The Consortium"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Consortium", 933) },
 		{ ORNG..L["Key"]..COLON..ALIL["The Eye of Haramad"]..L_PAREN..ALC["Exalted"]..COMMA..getBossName("Yor")..R_PAREN },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Artificer Morphalius"] },
@@ -167,7 +174,7 @@ db.AtlasMaps = {
 		WorldMapID = 258,
 		JournalInstanceID = 252,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Lower City"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Lower City", 1011) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Isfar"] },
 		{ WHIT.." 1) "..getBossName("Darkweaver Syth", 541), 541 },
@@ -186,7 +193,7 @@ db.AtlasMaps = {
 		WorldMapID = 260,
 		JournalInstanceID = 253,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Lower City"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Lower City", 1011) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Field Commander Mahfuun"] },
 		{ GREN..INDENT..L["Spy Grik'tha"] },
@@ -210,7 +217,7 @@ db.AtlasMaps = {
 		PlayerLimit = { 10, 30 },
 		Module = "Atlas_BurningCrusade",
 		NextMap = "BlackTempleBasement",
-		{ ORNG..REPUTATION..COLON..BF["Ashtongue Deathsworn"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Ashtongue Deathsworn", 1012) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..L["Towards Reliquary of Souls"], 10002 },
 		{ BLUE.." C) "..L["Towards Teron Gorefiend"], 10003 },
@@ -236,7 +243,7 @@ db.AtlasMaps = {
 		Module = "Atlas_BurningCrusade",
 		PrevMap = "BlackTempleStart",
 		NextMap = "BlackTempleTop",
-		{ ORNG..REPUTATION..COLON..BF["Ashtongue Deathsworn"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Ashtongue Deathsworn", 1012) },
 		{ BLUE.." B) "..ENTRANCE, 10001 },
 		{ BLUE.." C) "..ENTRANCE, 10002 },
 		{ WHIT.." 4) "..getBossName("Gurtogg Bloodboil", 1586), 1586 },
@@ -257,7 +264,7 @@ db.AtlasMaps = {
 		PlayerLimit = { 10, 30 },
 		Module = "Atlas_BurningCrusade",
 		PrevMap = "BlackTempleBasement",
-		{ ORNG..REPUTATION..COLON..BF["Ashtongue Deathsworn"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Ashtongue Deathsworn", 1012) },
 		{ BLUE.." D) "..ENTRANCE, 10001 },
 		{ BLUE.." E) "..CONNECTION, 10002 },
 		{ WHIT.." 7) "..getBossName("Mother Shahraz", 1588), 1588 },
@@ -293,7 +300,7 @@ db.AtlasMaps = {
 		WorldMapID = 332,
 		JournalInstanceID = 748,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Cenarion Expedition"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Cenarion Expedition", 942) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..ALC["Elevator"], 10002 },
 		{ WHIT.." 1) "..getBossName("Hydross the Unstable", 1567), 1567 },
@@ -313,7 +320,7 @@ db.AtlasMaps = {
 		WorldMapID = 265,
 		JournalInstanceID = 260,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Cenarion Expedition"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Cenarion Expedition", 942) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Nahuud"] },
 		{ GREN..INDENT..L["Watcher Jhang"] },
@@ -334,7 +341,7 @@ db.AtlasMaps = {
 		WorldMapID = 263,
 		JournalInstanceID = 261,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Cenarion Expedition"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Cenarion Expedition", 942) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Naturalist Bite"] },
 		{ GREN..INDENT..L["Watcher Jhang"] },
@@ -356,7 +363,7 @@ db.AtlasMaps = {
 		WorldMapID = 262,
 		JournalInstanceID = 262,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Cenarion Expedition"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Cenarion Expedition", 942) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Naturalist Bite"] },
 		{ GREN..INDENT..L["T'shu"] },
@@ -415,7 +422,7 @@ db.AtlasMaps = {
 		Module = "Atlas_BurningCrusade",
 		{ PURP..ALC["Event"]..COLON..BZ["Opening of the Dark Portal"] },
 		{ ORNG..ALC["Attunement Required"] },
-		{ ORNG..REPUTATION..COLON..BF["Keepers of Time"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Keepers of Time", 989) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Sa'at <Keepers of Time>"] },
 		{ ORNG.." X) "..ALC["Portal"]..L_PAREN..ALC["Spawn Point"]..R_PAREN, 10002 },
@@ -434,7 +441,7 @@ db.AtlasMaps = {
 		Acronym = L["CoT3"],
 		Module = "Atlas_BurningCrusade",
 		{ PURP..ALC["Event"]..COLON..BZ["The Battle for Mount Hyjal"] },
-		{ ORNG..REPUTATION..COLON..BF["The Scale of the Sands"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Scale of the Sands", 990) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..BZ["Alliance Base"], 10002 },
 		{ BLUE.." C) "..BZ["Horde Encampment"], 10003 },
@@ -453,7 +460,7 @@ db.AtlasMaps = {
 		JournalInstanceID = 750,
 		Module = "Atlas_BurningCrusade",
 		{ PURP..ALC["Event"]..COLON..BZ["The Battle for Mount Hyjal"] },
-		{ ORNG..REPUTATION..COLON..BF["The Scale of the Sands"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Scale of the Sands", 990) },
 		{ BLUE.." A) "..BZ["Alliance Base"], 10001 },
 		{ GREN..INDENT..L["Lady Jaina Proudmoore"] },
 		{ BLUE.." B) "..BZ["Horde Encampment"], 10002 },
@@ -478,7 +485,7 @@ db.AtlasMaps = {
 		Module = "Atlas_BurningCrusade",
 		{ PURP..ALC["Event"]..COLON..BZ["The Escape From Durnholde"] },
 		{ ORNG..ALC["Attunement Required"] },
-		{ ORNG..REPUTATION..COLON..BF["Keepers of Time"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Keepers of Time", 989) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Erozion"] },
 		{ GREN..INDENT..L["Brazen"] },
@@ -586,8 +593,8 @@ db.AtlasMaps = {
 		WorldMapID = 261,
 		JournalInstanceID = 256,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Honor Hold"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
-		{ ORNG..REPUTATION..COLON..BF["Thrallmar"]..L_PAREN..FACTION_HORDE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Honor Hold", 946)..L_PAREN..FACTION_ALLIANCE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Thrallmar", 947)..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Gunny"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
 		{ GREN..INDENT..L["Caza'rez"]..L_PAREN..FACTION_HORDE..R_PAREN },
@@ -604,8 +611,8 @@ db.AtlasMaps = {
 		WorldMapID = 347,
 		JournalInstanceID = 248,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Honor Hold"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
-		{ ORNG..REPUTATION..COLON..BF["Thrallmar"]..L_PAREN..FACTION_HORDE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Honor Hold", 946)..L_PAREN..FACTION_ALLIANCE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Thrallmar", 947)..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Advance Scout Chadwick"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
 		{ GREN..INDENT..L["Stone Guard Stok'ton"]..L_PAREN..FACTION_HORDE..R_PAREN },
@@ -636,8 +643,8 @@ db.AtlasMaps = {
 		WorldMapID = 246,
 		JournalInstanceID = 259,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Honor Hold"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
-		{ ORNG..REPUTATION..COLON..BF["Thrallmar"]..L_PAREN..FACTION_HORDE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Honor Hold", 946)..L_PAREN..FACTION_ALLIANCE..R_PAREN },
+		{ ORNG..REPUTATION..COLON..getFactionName("Thrallmar", 947)..L_PAREN..FACTION_HORDE..R_PAREN },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Advance Scout Chadwick"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
 		{ GREN..INDENT..L["Gunny"]..L_PAREN..FACTION_ALLIANCE..R_PAREN },
@@ -690,7 +697,7 @@ db.AtlasMaps = {
 		Module = "Atlas_BurningCrusade",
 		PrevMap = "KarazhanEnt",
 		NextMap = "KarazhanEnd",
-		{ ORNG..REPUTATION..COLON..BF["The Violet Eye"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Violet Eye", 967) },
 		{ BLUE.." A) "..ENTRANCE..L_PAREN..ALC["Front"]..R_PAREN, 10001 },
 		{ BLUE.." B-J) "..CONNECTION, 10002 },
 		{ WHIT.." 1) "..getBossName("Attumen the Huntsman", 1553), 1553 },
@@ -742,7 +749,7 @@ db.AtlasMaps = {
 		JournalInstanceID = 745,
 		Module = "Atlas_BurningCrusade",
 		PrevMap = "KarazhanStart",
-		{ ORNG..REPUTATION..COLON..BF["The Violet Eye"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Violet Eye", 967) },
 		{ BLUE.." I) "..L["Path to the Broken Stairs"], 10001 },
 		{ BLUE.." J) "..L["Broken Stairs"], 10002 },
 		{ BLUE.." K) "..L["Ramp to Guardian's Library"]..L_PAREN..getBossName("Shade of Aran")..R_PAREN, 10003 },
@@ -774,7 +781,7 @@ db.AtlasMaps = {
 		WorldMapID = 348,
 		JournalInstanceID = 249,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["Shattered Sun Offensive"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Shattered Sun Offensive", 1077) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ GREN..INDENT..L["Exarch Larethor"] },
 		{ BLUE.." B) "..ALC["Exit"]..L_PAREN..ALC["Portal"]..R_PAREN, 10002 },
@@ -841,7 +848,7 @@ db.AtlasMaps = {
 		WorldMapID = 269,
 		JournalInstanceID = 254,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["The Sha'tar"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Sha'tar", 935) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ WHIT.." 1) "..getBossName("Zereketh the Unbound", 548), 548 },
 		{ WHIT.." 2) "..getBossName("Dalliah the Doomsayer", 549), 549 },
@@ -862,7 +869,7 @@ db.AtlasMaps = {
 		WorldMapID = 266,
 		JournalInstanceID = 257,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["The Sha'tar"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Sha'tar", 935) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..ALC["Exit"], 10002 },
 		{ WHIT.." 1) "..getBossName("Commander Sarannis", 558), 558 },
@@ -880,7 +887,7 @@ db.AtlasMaps = {
 		WorldMapID = 267,
 		JournalInstanceID = 258,
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["The Sha'tar"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Sha'tar", 935) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..ALC["Exit"], 10002 },
 		{ WHIT.." 1) "..getBossName("Gatewatcher Gyro-Kill"), 10003 },
@@ -900,7 +907,7 @@ db.AtlasMaps = {
 		WorldMapID = 266,
 		JournalInstanceID = "749",
 		Module = "Atlas_BurningCrusade",
-		{ ORNG..REPUTATION..COLON..BF["The Sha'tar"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("The Sha'tar", 935) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ WHIT.." 1) "..getBossName("Al'ar", 1573), 1573 },
 		{ WHIT.." 2) "..getBossName("Void Reaver", 1574), 1574 },
